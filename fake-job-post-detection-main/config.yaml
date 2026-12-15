@@ -1,0 +1,232 @@
+
+# ============================================================
+# FAKE JOB POST DETECTION SYSTEM - OPTIMIZED CONFIGURATION
+# ============================================================
+
+# Data Configuration
+data:
+  raw_data_path: "data/raw/"
+  processed_data_path: "data/processed/"
+  train_data_path: "data/train/"
+  test_data_path: "data/test/"
+  validation_data_path: "data/validation/"
+
+  dataset_url: "https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction"
+  sample_data_url: "https://raw.githubusercontent.com/example/fake-job-data/main/sample_data.csv"
+
+  max_text_length: 750
+  min_text_length: 10
+  remove_stopwords: true
+  use_stemming: true
+  use_lemmatization: false
+
+# ============================================================
+# MODEL CONFIGURATION
+# ============================================================
+
+models:
+
+  # LSTM
+  lstm:
+    embedding_dim: 100
+    hidden_dim: 64
+    num_layers: 1
+    dropout: 0.2
+    bidirectional: false
+    attention: false
+    learning_rate: 0.001
+    num_epochs: 5
+
+  # GRU
+  gru:
+    embedding_dim: 100
+    hidden_dim: 64
+    num_layers: 1
+    dropout: 0.2
+    bidirectional: false
+    learning_rate: 0.001
+    num_epochs: 5
+
+  # CNN
+  cnn:
+    embedding_dim: 100
+    num_filters: [64, 64, 64]
+    filter_sizes: [3, 4, 5]
+    dropout: 0.2
+    pool_size: 2
+    learning_rate: 0.001
+    num_epochs: 5
+
+  # BERT
+  bert:
+    model_name: "bert-base-uncased"
+    max_length: 256
+    batch_size: 16
+    learning_rate: 2e-5
+    num_epochs: 2
+
+  # Traditional ML
+  traditional:
+    random_state: 42
+    test_size: 0.2
+    validation_size: 0.1
+
+    logistic_regression:
+      max_iter: 500
+      solver: "liblinear"
+
+    random_forest:
+      n_estimators: 100
+      max_depth: 20
+      min_samples_split: 4
+      min_samples_leaf: 2
+      n_jobs: -1
+
+    xgboost:
+      n_estimators: 150
+      max_depth: 5
+      learning_rate: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+      n_jobs: -1
+      tree_method: "hist"
+
+# ============================================================
+# TRAINING CONFIGURATION
+# ============================================================
+
+training:
+  batch_size: 256
+  learning_rate: 0.001
+  num_epochs: 5
+
+  early_stopping_patience: 2
+  min_delta: 0.0005
+
+  validation_split: 0.2
+  random_state: 42
+
+  optimizer: "adam"
+  weight_decay: 0.001
+  loss_function: "binary_crossentropy"
+
+  use_tensorboard: false
+  save_best_model: true
+  model_checkpoint_path: "models/checkpoints/"
+
+  shuffle: true
+  gradient_clip_value: 1.0
+
+# ============================================================
+# FEATURE ENGINEERING
+# ============================================================
+
+features:
+  use_tfidf: true
+  use_word_embeddings: true
+  embedding_model: "word2vec"
+
+  use_text_statistics: true
+  use_metadata_features: true
+
+  feature_selection_method: "chi2"
+  max_features: 5000
+
+  tfidf:
+    max_df: 0.95
+    min_df: 2
+    ngram_range: [1, 2]
+    sublinear_tf: true
+    dtype: "float32"
+
+# ============================================================
+# EVALUATION
+# ============================================================
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "roc_auc"
+
+  cross_validation_folds: 3
+  confidence_threshold: 0.5
+
+  plot_confusion_matrix: true
+  plot_roc_curve: true
+  plot_precision_recall_curve: true
+
+# ============================================================
+# API
+# ============================================================
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  workers: 2
+  rate_limit: 100
+  rate_limit_window: 60
+
+# ============================================================
+# WEB APPLICATION
+# ============================================================
+
+web_app:
+  title: "Fake Job Post Detection System"
+  page_icon: "search"
+  layout: "wide"
+  theme: "light"
+
+  max_file_size: 10
+  allowed_file_types:
+    - "txt"
+    - "csv"
+    - "json"
+
+# ============================================================
+# LOGGING
+# ============================================================
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_path: "logs/app.log"
+  max_file_size: 10
+  backup_count: 3
+
+# ============================================================
+# MODEL INTERPRETABILITY
+# ============================================================
+
+interpretability:
+  use_shap: true
+  shap_sample_size: 30
+  feature_importance_top_k: 15
+
+  use_lime: true
+  lime_num_samples: 250
+
+# ============================================================
+# PATHS
+# ============================================================
+
+paths:
+  models_dir: "models/"
+  logs_dir: "logs/"
+  results_dir: "results/"
+  notebooks_dir: "notebooks/"
+  web_app_dir: "web_app/"
+  tests_dir: "tests/"
+
+# ============================================================
+# ENVIRONMENT
+# ============================================================
+
+environment:
+  device: "auto"
+  num_workers: 0
+  pin_memory: true
+  deterministic: false
